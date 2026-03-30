@@ -38,6 +38,7 @@ class RegistroCreate(BaseModel):
     valor_texto: Optional[str] = None
     comentario: Optional[str] = None
     semaforo: EstadoSemaforo = EstadoSemaforo.sin_dato
+    url_evidencia: Optional[str] = None
 
 class RegistroOut(BaseModel):
     id: int
@@ -49,6 +50,7 @@ class RegistroOut(BaseModel):
     semaforo: EstadoSemaforo
     archivo_nombre: Optional[str] = None
     archivo_path: Optional[str] = None
+    url_evidencia: Optional[str] = None
     model_config = {"from_attributes": True}
 
 

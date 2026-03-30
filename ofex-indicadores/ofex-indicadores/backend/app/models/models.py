@@ -35,7 +35,7 @@ class Indicador(Base):
     descripcion = Column(Text, nullable=False)
     meta = Column(String(300), nullable=False)
     frecuencia = Column(String(100), nullable=False)
-    tipo_medicion = Column(SAEnum(TipoMedicion), nullable=False, default=TipoMedicion.porcentaje)
+    tipo_medicion = Column(SAEnum(TipoMedicion, name="tipo_medicion"), nullable=False, default=TipoMedicion.porcentaje)
     orden = Column(Integer, default=0)
     area = relationship("Area", back_populates="indicadores")
     registros = relationship(
@@ -50,11 +50,12 @@ class RegistroIndicador(Base):
     __tablename__ = "registros_indicador"
     id = Column(Integer, primary_key=True)
     indicador_id = Column(Integer, ForeignKey("indicadores.id"), nullable=False)
-    fecha_registro = Column(DateTime, server_default=func.now(), nullable=False)
+    fecha_registro = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
     valor_numerico = Column(Numeric(10, 2), nullable=True)
     valor_texto = Column(Text, nullable=True)
     comentario = Column(Text, nullable=True)
-    semaforo = Column(SAEnum(EstadoSemaforo), nullable=False, default=EstadoSemaforo.sin_dato)
+    semaforo = Column(SAEnum(EstadoSemaforo, name="estado_semaforo"), nullable=False, default=EstadoSemaforo.sin_dato)
     archivo_nombre = Column(String(300), nullable=True)
     archivo_path = Column(String(500), nullable=True)
+    url_evidencia = Column(String(1000), nullable=True)
     indicador = relationship("Indicador", back_populates="registros")

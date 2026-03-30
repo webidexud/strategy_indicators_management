@@ -4,7 +4,7 @@ import os
 
 DATABASE_URL = os.getenv(
     "DATABASE_URL",
-    "mysql+pymysql://caracterizacion_personal_user:0uXUVmYXY5V5VJyBEzCqIDVCVoeEqSrjslH0xTWK@10.20.100.8:3340/strategic_indicator_management"
+    "postgresql://postgres:postgres@10.20.100.31:5433/strategic_indicator_management"
 )
 
 engine = create_engine(DATABASE_URL, pool_pre_ping=True)

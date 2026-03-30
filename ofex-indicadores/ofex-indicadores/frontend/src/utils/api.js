@@ -4,7 +4,9 @@ const api = axios.create({ baseURL: '/api' })
 
 export const getAreas = () => api.get('/areas').then(r => r.data)
 export const getIndicadoresPorArea = (areaId) => api.get(`/areas/${areaId}/indicadores`).then(r => r.data)
+export const getIndicadoresConConteo = (areaId) => api.get(`/areas/${areaId}/indicadores/con-conteo`).then(r => r.data)
 export const getIndicador = (id) => api.get(`/indicadores/${id}`).then(r => r.data)
+export const getTablаRegistros = (params) => api.get('/registros/tabla', { params }).then(r => r.data)
 
 export const crearRegistro = (indicadorId, formData) =>
   api.post(`/indicadores/${indicadorId}/registros`, formData, {

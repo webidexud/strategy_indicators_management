@@ -5,10 +5,11 @@ services:
     build: ./backend
     restart: unless-stopped
     environment:
-      DATABASE_URL: mysql+pymysql://caracterizacion_personal_user:0uXUVmYXY5V5VJyBEzCqIDVCVoeEqSrjslH0xTWK@10.20.100.8:3340/strategic_indicator_management
+      DATABASE_URL: postgresql://postgres:postgres@10.20.100.31:5433/strategic_indicator_management
+      # Para cambiar el directorio de archivos adjuntos, edita solo la linea del volumen abajo
       UPLOAD_DIR: /uploads
     volumes:
-      - uploads:/uploads
+      - ./uploads:/uploads
     extra_hosts:
       - "host.docker.internal:host-gateway"
 
@@ -25,9 +26,10 @@ services:
       - "80:80"
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      # Mismo volumen de uploads montado en nginx para servir archivos directamente
+      - ./uploads:/uploads:ro
     depends_on:
       - frontend
       - backend
 
-volumes:
-  uploads:
+volumes: {}

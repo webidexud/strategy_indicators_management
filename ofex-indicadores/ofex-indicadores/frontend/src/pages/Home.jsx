@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getAreas, getIndicadoresPorArea } from '../utils/api'
 import api from '../utils/api'
-import { ChevronRight, AlertCircle, CheckCircle2, Loader2, RefreshCw, Database } from 'lucide-react'
+import { ChevronRight, AlertCircle, CheckCircle2, Loader2, RefreshCw } from 'lucide-react'
 
 export default function Home() {
   const [areas, setAreas] = useState([])
@@ -73,24 +73,11 @@ export default function Home() {
             <p className="text-xs font-semibold text-amber-700 uppercase tracking-wide mb-1">Diagnostico</p>
             <p className="text-sm text-amber-800">{health.diagnostico}</p>
           </div>
-          {health.error_tipo && (
-            <div>
-              <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">Tipo de error</p>
-              <code className="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded">{health.error_tipo}</code>
-            </div>
-          )}
           {health.error_detalle && (
-            <div>
-              <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">Detalle tecnico</p>
-              <pre className="text-xs bg-gray-900 text-green-400 rounded-lg p-3 overflow-x-auto whitespace-pre-wrap break-all">{health.error_detalle}</pre>
-            </div>
+            <pre className="text-xs bg-gray-900 text-green-400 rounded-lg p-3 overflow-x-auto whitespace-pre-wrap break-all">{health.error_detalle}</pre>
           )}
-          <button
-            onClick={loadData}
-            className="flex items-center gap-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg transition-colors"
-          >
-            <RefreshCw size={14} />
-            Reintentar conexion
+          <button onClick={loadData} className="flex items-center gap-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg transition-colors">
+            <RefreshCw size={14} />Reintentar conexion
           </button>
         </div>
       </div>
@@ -99,21 +86,20 @@ export default function Home() {
 
   return (
     <div className="max-w-5xl mx-auto">
+      {/* Header */}
       <div className="mb-6 flex items-start justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Indicadores estrategicos</h1>
-          <p className="text-gray-500 mt-1 text-sm">
-            Oficina de Extension — IDEXUD · {areas.length} areas · {total} indicadores
-          </p>
+          <p className="text-gray-500 mt-1 text-sm">Oficina de Extension — IDEXUD · {areas.length} areas · {total} indicadores</p>
         </div>
         {health?.estado === 'OK' && (
           <div className="flex items-center gap-1.5 text-xs text-green-700 bg-green-50 border border-green-200 px-3 py-1.5 rounded-full">
-            <CheckCircle2 size={13} />
-            BD conectada · {health.latencia_ms}ms
+            <CheckCircle2 size={13} />BD conectada · {health.latencia_ms}ms
           </div>
         )}
       </div>
 
+      {/* Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
         <StatCard label="Areas" value={areas.length} color="#185FA5" />
         <StatCard label="Indicadores totales" value={total} color="#0F6E56" />
@@ -123,39 +109,39 @@ export default function Home() {
 
       {error && (
         <div className="flex items-center gap-2 bg-red-50 border border-red-200 text-red-700 text-sm rounded-lg px-4 py-3 mb-6">
-          <AlertCircle size={16} />
-          {error}
+          <AlertCircle size={16} />{error}
         </div>
       )}
 
+      {/* Areas grid — solo numero y cantidad, sin barras */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {areas.map(area => (
-          <Link
-            key={area.id}
-            to={`/area/${area.id}`}
-            className="bg-white rounded-xl border border-gray-200 p-5 hover:shadow-md transition-all group"
-          >
-            <div className="flex items-start justify-between mb-3">
-              <div className="flex items-center gap-2">
-                <span className="w-3 h-3 rounded-full flex-shrink-0" style={{ backgroundColor: area.color_hex }} />
-                <h2 className="font-semibold text-gray-800 text-sm leading-tight">{area.nombre}</h2>
+        {areas.map(area => {
+          const count = conteos[area.id] || 0
+          const registros = health?.base_de_datos?.registros ?? 0
+          return (
+            <Link
+              key={area.id}
+              to={`/area/${area.id}`}
+              className="bg-white rounded-xl border border-gray-200 p-5 hover:shadow-md transition-all group"
+            >
+              <div className="flex items-start justify-between mb-4">
+                <div className="flex items-center gap-2">
+                  <span className="w-3 h-3 rounded-full flex-shrink-0" style={{ backgroundColor: area.color_hex }} />
+                  <h2 className="font-semibold text-gray-800 text-sm leading-tight">{area.nombre}</h2>
+                </div>
+                <ChevronRight size={16} className="text-gray-300 group-hover:text-gray-500 transition-colors mt-0.5" />
               </div>
-              <ChevronRight size={16} className="text-gray-300 group-hover:text-gray-500 transition-colors mt-0.5" />
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-2xl font-bold" style={{ color: area.color_hex }}>
-                {conteos[area.id] || 0}
-              </span>
-              <span className="text-xs text-gray-400">indicadores</span>
-            </div>
-            <div className="mt-3 h-1 rounded-full bg-gray-100 overflow-hidden">
-              <div
-                className="h-full rounded-full"
-                style={{ backgroundColor: area.color_hex, width: `${Math.min(100, ((conteos[area.id] || 0) / 8) * 100)}%` }}
-              />
-            </div>
-          </Link>
-        ))}
+
+              <div className="flex items-end justify-between">
+                {/* Cantidad de indicadores */}
+                <div>
+                  <span className="text-5xl font-bold leading-none" style={{ color: area.color_hex }}>{count}</span>
+                  <p className="text-xs text-gray-400 mt-1">indicadores</p>
+                </div>
+              </div>
+            </Link>
+          )
+        })}
       </div>
     </div>
   )
@@ -177,7 +163,7 @@ function LoadingSkeleton() {
         {[...Array(4)].map((_, i) => <div key={i} className="h-20 bg-gray-200 rounded-xl" />)}
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {[...Array(8)].map((_, i) => <div key={i} className="h-28 bg-gray-200 rounded-xl" />)}
+        {[...Array(8)].map((_, i) => <div key={i} className="h-32 bg-gray-200 rounded-xl" />)}
       </div>
     </div>
   )
