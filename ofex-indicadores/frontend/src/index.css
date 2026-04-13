@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #f8f7f4;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f1f0ec;
+  --bg-sidebar: #ffffff;
+  --border: #e5e4e0;
+  --border-strong: #d1d0cc;
+  --text-primary: #1a1a18;
+  --text-secondary: #5a5a56;
+  --text-muted: #9a9994;
+  --accent: #185FA5;
+  --accent-light: #e6f1fb;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+  --sidebar-w: 272px;
+}
+
+[data-theme="dark"] {
+  --bg-primary: #111110;
+  --bg-secondary: #1c1c1a;
+  --bg-tertiary: #232321;
+  --bg-sidebar: #161614;
+  --border: #2e2e2b;
+  --border-strong: #3a3a37;
+  --text-primary: #e8e6e1;
+  --text-secondary: #a8a49e;
+  --text-muted: #6a6662;
+  --accent: #4a8fd4;
+  --accent-light: #1a2f42;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0; padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background 0.2s, color 0.2s;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* Cards */
+.card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+.card:hover { box-shadow: var(--shadow-md); border-color: var(--border-strong); }
+
+/* Inputs */
+input, select, textarea {
+  background: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border) !important;
+}
+input::placeholder, textarea::placeholder { color: var(--text-muted) !important; }
+
+/* Select options */
+option { background: var(--bg-secondary); color: var(--text-primary); }
+
+/* Semaforo */
+.sem-verde    { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+.sem-amarillo { background: #fef9c3; color: #854d0e; border: 1px solid #fde68a; }
+.sem-rojo     { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+.sem-sin_dato { background: var(--bg-tertiary); color: var(--text-muted); border: 1px solid var(--border); }
+
+[data-theme="dark"] .sem-verde    { background: #14532d; color: #86efac; border-color: #166534; }
+[data-theme="dark"] .sem-amarillo { background: #422006; color: #fde68a; border-color: #854d0e; }
+[data-theme="dark"] .sem-rojo     { background: #450a0a; color: #fca5a5; border-color: #991b1b; }
